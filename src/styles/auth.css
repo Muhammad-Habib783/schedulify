@@ -1,0 +1,608 @@
+/* =========================================================
+   AUTH PAGES (login and signup)
+   Colours come only from themes.css variables, so these pages
+   follow the shared dark and light (Deep Steel) theme.
+   Desktop: the page is exactly one window tall and never
+   scrolls; sizes use vh-based clamp() values. Phones: the
+   page scrolls normally and the artwork card is hidden.
+========================================================= */
+
+.auth-page {
+    --danger: #ffb4b4;
+
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse 60% 46% at 22% 0%, var(--glow), transparent 72%),
+        radial-gradient(ellipse 40% 40% at 100% 100%, var(--glow-soft), transparent 70%),
+        var(--bg);
+}
+
+[data-theme="light"] .auth-page {
+    --danger: #a11d1d;
+}
+
+
+/* TOP BAR */
+
+.auth-topbar {
+    flex: none;
+    border-bottom: 1px solid var(--line);
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.auth-topbar-inner {
+    width: min(1320px, calc(100% - 64px));
+    min-height: clamp(54px, 8vh, 68px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.auth-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-2);
+    font-size: 13.5px;
+}
+
+.auth-topbar-right .pill {
+    min-height: clamp(34px, 5vh, 38px);
+    padding: 0 20px;
+    font-size: 13px;
+}
+
+
+/* SPLIT LAYOUT */
+
+.auth-split {
+    flex: 1;
+    min-height: 0;
+    width: min(1320px, calc(100% - 64px));
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 40px;
+    padding: clamp(12px, 2.2vh, 28px) 0 clamp(14px, 2.6vh, 32px);
+}
+
+.auth-form-side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.auth-back {
+    flex: none;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: clamp(32px, 4.8vh, 38px);
+    padding: 0 18px 0 14px;
+    color: var(--text-2);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color var(--ease), border-color var(--ease),
+        background var(--ease);
+}
+
+.auth-back:hover {
+    color: var(--fg);
+    border-color: var(--text-3);
+    background: var(--tint-2);
+}
+
+/* margin: auto centers the form in the space below the button.
+   overflow-y is only a safety net for very short windows. */
+
+.auth-form-wrap {
+    width: min(100%, 440px);
+    max-height: 100%;
+    margin: auto;
+    padding: clamp(4px, 1vh, 16px) 0 clamp(10px, 2vh, 22px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.auth-form-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* HEADING */
+
+.auth-heading h1 {
+    font-family: var(--display);
+    font-size: clamp(22px, 4vh, 38px);
+    line-height: 1.12;
+}
+
+.auth-heading p {
+    margin-top: clamp(6px, 1.3vh, 14px);
+    color: var(--text-2);
+    font-size: clamp(12.5px, 1.8vh, 14.5px);
+    line-height: 1.6;
+}
+
+
+/* FORM */
+
+.auth-form {
+    display: grid;
+    gap: clamp(7px, 1.4vh, 16px);
+    margin-top: clamp(12px, 2.2vh, 26px);
+}
+
+.field {
+    position: relative;
+}
+
+.field label {
+    display: block;
+    margin-bottom: clamp(4px, 0.8vh, 8px);
+    color: var(--fg-soft);
+    font-size: clamp(12px, 1.7vh, 13px);
+    font-weight: 600;
+}
+
+.field-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    transition: border-color var(--ease), background var(--ease),
+        box-shadow var(--ease);
+}
+
+.field-box:focus-within {
+    border-color: var(--fg);
+    background: var(--tint-2);
+    box-shadow: 0 0 0 3px var(--tint-3);
+}
+
+.field-box.has-error {
+    border-color: var(--danger);
+}
+
+.field-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-3);
+    pointer-events: none;
+}
+
+.field-box:focus-within .field-icon {
+    color: var(--fg);
+}
+
+.field-box input {
+    width: 100%;
+    height: clamp(36px, 5.2vh, 46px);
+    padding: 0 46px;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 14.5px;
+}
+
+.field-box input::placeholder {
+    color: var(--text-3);
+    opacity: 0.8;
+}
+
+.field-box input:-webkit-autofill {
+    -webkit-text-fill-color: var(--fg);
+    caret-color: var(--fg);
+    box-shadow: 0 0 0 1000px var(--surface) inset;
+    border-radius: 14px;
+}
+
+.field-toggle {
+    position: absolute;
+    right: 5px;
+    width: clamp(30px, 4.6vh, 36px);
+    height: clamp(30px, 4.6vh, 36px);
+    display: grid;
+    place-items: center;
+    color: var(--text-3);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    transition: color var(--ease), background var(--ease);
+}
+
+.field-toggle:hover {
+    color: var(--fg);
+    background: var(--tint-3);
+}
+
+/* Errors sit on the label row (top right), so they never
+   push the rest of the form down. */
+
+.field-error {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+.auth-extras {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.auth-agree {
+    position: relative;
+}
+
+.auth-agree .field-error {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-2);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.auth-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--btn);
+    cursor: pointer;
+}
+
+.auth-link {
+    color: var(--fg-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ease), border-color var(--ease);
+}
+
+.auth-link:hover {
+    color: var(--fg);
+    border-color: var(--text-3);
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: clamp(38px, 5.2vh, 46px);
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.auth-switch {
+    margin-top: clamp(10px, 1.8vh, 20px);
+    padding-bottom: 4px;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.auth-switch a {
+    padding-bottom: 2px;
+    color: var(--fg);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color var(--ease);
+}
+
+.auth-switch a:hover {
+    border-color: var(--fg);
+}
+
+
+/* ARTWORK CARD */
+
+.auth-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, var(--glow), transparent 72%),
+        radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 24px 24px,
+        var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.auth-art {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 3.4vh, 40px) 36px 0;
+}
+
+.auth-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 460px;
+}
+
+.art-box {
+    fill: var(--tint);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+.art-box-strong {
+    fill: var(--tint-2);
+    stroke: var(--fg);
+    stroke-width: 1.2;
+}
+
+.art-line {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.2;
+    opacity: 0.7;
+}
+
+.art-flow {
+    stroke-dasharray: 4 6;
+    animation: artFlow 1.6s linear infinite;
+}
+
+@keyframes artFlow {
+    to { stroke-dashoffset: -20; }
+}
+
+.art-hand {
+    stroke: var(--fg);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.art-dot {
+    fill: var(--fg);
+}
+
+.art-track {
+    fill: var(--track);
+}
+
+.art-bar {
+    fill: var(--bar);
+}
+
+.art-bar.best {
+    fill: var(--fg);
+}
+
+.art-idle {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.art-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--fg-soft);
+}
+
+.art-text.art-ink {
+    fill: var(--gantt-ink);
+}
+
+.art-text.art-muted {
+    fill: var(--text-3);
+    font-weight: 500;
+}
+
+.art-caption {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: var(--text-3);
+}
+
+
+/* COMPARE SCENE (signup): blocks slide in, a playhead sweeps, loop */
+
+.art-block {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: artIn 8s ease-in-out infinite both;
+}
+
+@keyframes artIn {
+    0%   { opacity: 0; transform: scaleX(0); }
+    10%  { opacity: 1; transform: scaleX(1); }
+    86%  { opacity: 1; transform: scaleX(1); }
+    96%, 100% { opacity: 0; transform: scaleX(1); }
+}
+
+.art-sweep {
+    stroke: var(--fg);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: artSweep 8s linear infinite;
+}
+
+@keyframes artSweep {
+    0%   { opacity: 0; transform: translateX(0); }
+    6%   { opacity: 0.9; transform: translateX(0); }
+    86%  { opacity: 0.9; transform: translateX(226px); }
+    96%, 100% { opacity: 0; transform: translateX(226px); }
+}
+
+/* People who turn animation off see the finished scene */
+
+@media (prefers-reduced-motion: reduce) {
+    .art-block,
+    .art-flow {
+        animation: none !important;
+    }
+
+    .art-sweep {
+        animation: none !important;
+        opacity: 0;
+    }
+}
+
+.auth-visual-content {
+    flex: none;
+    padding: 0 36px clamp(20px, 4vh, 36px);
+}
+
+.auth-quote {
+    font-family: var(--display);
+    font-size: clamp(20px, 3.8vh, 34px);
+    line-height: 1.15;
+}
+
+.auth-quote-light {
+    display: block;
+    color: var(--title-light);
+    font-weight: 300;
+}
+
+.auth-quote-bold {
+    display: block;
+    margin-top: 4px;
+    color: var(--fg);
+    font-weight: 700;
+}
+
+.auth-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(14px, 2.6vh, 28px);
+    padding-top: clamp(12px, 2vh, 20px);
+    border-top: 1px solid var(--line-strong);
+}
+
+.auth-stat + .auth-stat {
+    padding-left: 18px;
+    border-left: 1px solid var(--line-strong);
+}
+
+.auth-stat strong {
+    display: block;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: clamp(20px, 3.4vh, 26px);
+    font-weight: 400;
+}
+
+.auth-stat span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-3);
+    font-size: 12.5px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Short windows: drop the intro paragraph so everything fits */
+
+@media (max-height: 700px) {
+    .auth-heading p {
+        display: none;
+    }
+}
+
+@media (max-height: 560px) {
+    .auth-art {
+        display: none;
+    }
+}
+
+/* Tablet and phone: the artwork card is hidden and the page
+   may scroll, so a keyboard or a small screen never clips it. */
+
+@media (max-width: 1000px) {
+    .auth-page {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+    }
+
+    .auth-split {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        width: calc(100% - 48px);
+    }
+
+    .auth-form-wrap {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .auth-topbar-inner {
+        width: calc(100% - 32px);
+    }
+
+    .auth-topbar-right span {
+        display: none;
+    }
+
+    .auth-split {
+        width: calc(100% - 32px);
+    }
+
+    .auth-heading p {
+        display: block;
+    }
+
+    .field-box input {
+        height: 44px;
+    }
+
+    .auth-submit {
+        min-height: 46px;
+    }
+
+    .auth-back {
+        min-height: 38px;
+    }
+}

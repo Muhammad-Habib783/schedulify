@@ -1,0 +1,221 @@
+/* =========================================================
+   GANTT CHART (swimlane style)
+   Colours come only from theme variables, so it follows the
+   dark and light themes. Every class starts with sw-.
+   --sw-row (set by the component) is the height of one lane.
+========================================================= */
+
+.sw {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sw-chart {
+    padding: 12px 12px 4px 8px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.sw-body {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+}
+
+/* only a very large number of processes scrolls */
+
+.sw.scrolls .sw-body {
+    max-height: 440px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.sw-labels {
+    display: grid;
+    grid-auto-rows: var(--sw-row, 46px);
+}
+
+.sw-label {
+    display: flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.sw-label.idle {
+    color: var(--text-3);
+    font-weight: 600;
+}
+
+/* the plot is a size container: bar text is sized in cqw,
+   which is a share of this width */
+
+.sw-plot {
+    position: relative;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.sw-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sw-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+}
+
+.sw-lane {
+    position: relative;
+    height: var(--sw-row, 46px);
+}
+
+/* font-size is set per bar by the component */
+
+.sw-bar {
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    display: grid;
+    place-items: center;
+    min-width: 2px;
+    overflow: hidden;
+    color: var(--gantt-ink);
+    border-radius: 6px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.16);
+    font-family: var(--mono);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transition: filter 0.2s ease;
+}
+
+.sw-bar:hover {
+    filter: brightness(1.12);
+}
+
+.sw-bar span {
+    padding: 0;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+.sw-bar.idle {
+    color: var(--text-3);
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    box-shadow: none;
+}
+
+/* many processes: smaller names and tighter bars */
+
+.sw.compact .sw-label {
+    font-size: 11.5px;
+}
+
+.sw.dense .sw-label {
+    font-size: 10.5px;
+}
+
+.sw.dense .sw-bar {
+    top: 10%;
+    bottom: 10%;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.sw-bar.is-animated {
+    transform-origin: left center;
+    animation: swGrow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes swGrow {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+.sw-axis-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+}
+
+.sw-axis {
+    position: relative;
+    height: 22px;
+}
+
+.sw-tick {
+    position: absolute;
+    top: 5px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+/* legend: all chips show, they wrap onto more rows */
+
+.sw-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sw.scrolls .sw-legend {
+    max-height: 110px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.sw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 10px;
+    color: var(--text-2);
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.sw-chip i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+    .sw-chart {
+        padding: 10px 8px 4px 4px;
+    }
+
+    .sw-body,
+    .sw-axis-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sw-bar.is-animated {
+        animation: none;
+    }
+}

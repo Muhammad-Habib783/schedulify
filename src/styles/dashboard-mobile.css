@@ -1,0 +1,84 @@
+/* =========================================================
+   DASHBOARD ON PHONES
+   Loaded after dashboard.css. Web layout is not affected.
+   Colours come only from themes.css variables.
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Tables marked stack-table become one card per row */
+
+    .dash .stack-table {
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+    }
+
+    .dash .stack-table thead {
+        display: none;
+    }
+
+    .dash .stack-table tr {
+        display: block;
+        padding: 8px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: var(--tint);
+    }
+
+    .dash .stack-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+        white-space: normal;
+    }
+
+    .dash .stack-table td:last-child {
+        border-bottom: 0;
+    }
+
+    .dash .stack-table td::before {
+        content: attr(data-label);
+        flex: none;
+        color: var(--text-3);
+        font-family: "Manrope", system-ui, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    /* The Run button stays reachable while the form scrolls */
+
+    .side-card .run-button {
+        position: sticky;
+        bottom: 10px;
+        z-index: 5;
+        box-shadow: 0 8px 24px var(--line-strong);
+    }
+
+    /* Header buttons keep to one line */
+
+    .dash-header-actions .pill {
+        white-space: nowrap;
+    }
+
+    /* Wide forms never push the page sideways */
+
+    .dash-page {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+
+    /* "New Simulation" is reachable from the sidebar and overview,
+       so the header keeps just the theme button and the menu. */
+
+    .dash-header-actions .pill-solid {
+        display: none;
+    }
+}

@@ -1,0 +1,123 @@
+/* =========================================================
+   THEMES
+   Dark is the default. A wrapper element with
+   data-theme="light" switches every variable below.
+   Light (Deep Steel): every section is #c8d5e6 and cards
+   are the slightly lighter #d0dcec, lifted by a border
+   and a soft shadow.
+========================================================= */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #050505;
+    --bg-alt: #0a0a0a;
+    --surface: #0e0e0e;
+    --surface-2: #141414;
+
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+
+    --text: #f2f2f2;
+    --text-2: #b4b4b4;
+    --text-3: #7a7a7a;
+    --fg: #ffffff;
+    --fg-soft: #e6e6e6;
+    --title-light: #bdbdbd;
+    --nav-link: #8c8c8c;
+
+    --inv: #050505;
+    --btn: #f2f2f2;
+    --btn-hover: #ffffff;
+
+    --tint: rgba(255, 255, 255, 0.03);
+    --tint-2: rgba(255, 255, 255, 0.06);
+    --tint-3: rgba(255, 255, 255, 0.1);
+    --glow: rgba(255, 255, 255, 0.08);
+    --glow-soft: rgba(255, 255, 255, 0.04);
+    --grid-line: rgba(255, 255, 255, 0.14);
+
+    --nav-bg: rgba(5, 5, 5, 0.82);
+    --nav-solid: rgba(5, 5, 5, 0.98);
+    --card: linear-gradient(160deg, #131313, #0a0a0a);
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+
+    --metal: linear-gradient(180deg, #ffffff 0%, #d4d4d4 45%, #8e8e8e 100%);
+    --word-a: rgba(255, 255, 255, 0.26);
+    --word-b: rgba(255, 255, 255, 0.05);
+
+    --track: #1a1a1a;
+    --bar: #4a4a4a;
+    --bar-best: linear-gradient(90deg, #8e8e8e, #ffffff);
+
+    --img-filter: grayscale(100%) brightness(0.78) contrast(1.08);
+    --img-filter-hover: grayscale(40%) brightness(0.95) contrast(1.05);
+
+    --g1: #ffffff;
+    --g2: #d2d2d2;
+    --g3: #a9a9a9;
+    --g4: #e6e6e6;
+    --g5: #8f8f8f;
+    --g6: #bfbfbf;
+    --gantt-ink: #050505;
+
+    --sphere: 255, 255, 255;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #c8d5e6;
+    --bg-alt: #c8d5e6;
+    --surface: #d0dcec;
+    --surface-2: #bfcde0;
+
+    --line: rgba(15, 35, 65, 0.16);
+    --line-strong: rgba(15, 35, 65, 0.3);
+
+    --text: #0b111a;
+    --text-2: #2c3649;
+    --text-3: #414d62;
+    --fg: #060910;
+    --fg-soft: #141b26;
+    --title-light: #3a475c;
+    --nav-link: #414d62;
+
+    --inv: #ffffff;
+    --btn: #0f1623;
+    --btn-hover: #000000;
+
+    --tint: rgba(15, 35, 65, 0.06);
+    --tint-2: rgba(15, 35, 65, 0.1);
+    --tint-3: rgba(15, 35, 65, 0.14);
+    --glow: rgba(255, 255, 255, 0.45);
+    --glow-soft: rgba(255, 255, 255, 0.25);
+    --grid-line: rgba(15, 35, 65, 0.16);
+
+    --nav-bg: rgba(200, 213, 230, 0.86);
+    --nav-solid: rgba(200, 213, 230, 0.98);
+    --card: linear-gradient(160deg, #d5e0ef, #ccd9ea);
+    --shadow: 0 18px 44px rgba(15, 35, 65, 0.2);
+
+    --metal: linear-gradient(180deg, #060910 0%, #263042 50%, #55627a 100%);
+    --word-a: rgba(15, 35, 65, 0.2);
+    --word-b: rgba(15, 35, 65, 0.05);
+
+    --track: #b3c3d9;
+    --bar: #8497b4;
+    --bar-best: linear-gradient(90deg, #55627a, #0f1623);
+
+    --img-filter: grayscale(100%) brightness(0.97) contrast(1.04);
+    --img-filter-hover: grayscale(30%) brightness(0.96) contrast(1);
+
+    --g1: #0f1623;
+    --g2: #30405a;
+    --g3: #4f5d78;
+    --g4: #1e283a;
+    --g5: #5f6c86;
+    --g6: #404c64;
+    --gantt-ink: #ffffff;
+
+    --sphere: 15, 22, 35;
+}

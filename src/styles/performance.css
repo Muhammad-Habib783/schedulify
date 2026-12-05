@@ -1,0 +1,170 @@
+/* =========================================================
+   PERFORMANCE CHART (swimlane style, matches the Gantt)
+   Colours come only from theme variables. Classes start with pc-.
+========================================================= */
+
+.pc {
+    min-width: 0;
+}
+
+.pc-chart {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    margin-top: 12px;
+}
+
+.pc-names {
+    display: grid;
+    grid-auto-rows: 30px;
+}
+
+.pc-name {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pc-plot {
+    position: relative;
+    min-width: 0;
+}
+
+.pc-grid {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 22px;
+    left: 0;
+    pointer-events: none;
+}
+
+.pc-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+}
+
+.pc-row {
+    position: relative;
+    height: 30px;
+}
+
+.pc-bar {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    min-width: 3px;
+    background: color-mix(in srgb, var(--fg) 34%, transparent);
+    border-radius: 0 7px 7px 0;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+    transform-origin: left center;
+    animation: pcGrow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transition: filter 0.2s ease;
+}
+
+.pc-bar:hover {
+    filter: brightness(1.15);
+}
+
+.pc-bar.best {
+    background: var(--btn);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes pcGrow {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* value label: sits just past the end of its bar */
+
+.pc-value {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.pc-value.best {
+    color: var(--fg);
+    font-weight: 700;
+}
+
+/* fallback for a very long bar: value sits inside, at the bar's own end */
+
+.pc-value.in {
+    margin: 0 8px 0 0;
+    color: var(--fg);
+}
+
+.pc-value.in.best {
+    color: var(--inv);
+}
+
+.pc-value em {
+    padding: 1px 7px;
+    color: var(--inv);
+    background: var(--btn);
+    border-radius: 999px;
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pc-value.in em {
+    color: var(--fg);
+    background: var(--inv);
+}
+
+.pc-axis {
+    position: relative;
+    height: 22px;
+}
+
+.pc-tick {
+    position: absolute;
+    top: 6px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+@media (max-width: 640px) {
+    .pc-chart {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .pc-name {
+        font-size: 11.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pc-bar {
+        animation: none;
+    }
+}

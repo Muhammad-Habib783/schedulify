@@ -1,0 +1,709 @@
+/* =========================================================
+   ALGORITHM VISUALIZER
+   Colours come only from themes.css variables, so it follows
+   the dark and light themes. Every class starts with vz-, so
+   nothing clashes with the old .viz-* rules in dashboard.css.
+
+   Layout (desktop):
+   row 1: console | decision | event log
+   row 2: visualizing stage, full width
+   row 3: processes table, full width
+========================================================= */
+
+.vz {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* the wrappers disappear, so every card is placed directly on the grid */
+.vz-main,
+.vz-side {
+    display: contents;
+}
+
+/* row 1: console | decision | event log */
+.vz-main > section:first-child {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.vz-side > section:first-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.vz-side > section:last-child {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* row 2: the stage, full width */
+.vz-main > section:last-child {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+/* row 3: the process table, full width */
+.vz > section:last-child {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+/* when the inputs are invalid, the side cards are hidden: console uses the full row */
+.vz:not(:has(.vz-side)) .vz-main > section:first-child {
+    grid-column: 1 / -1;
+}
+
+/* smaller cards */
+.vz .dash-card {
+    padding: 12px 14px;
+}
+
+.vz .dash-card-head {
+    margin-bottom: 8px;
+}
+
+.vz .dash-card-head h3 {
+    font-size: 15px;
+}
+
+.vz .dash-card-head p {
+    display: none;
+}
+
+
+/* CONSOLE */
+
+.vz-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.vz-chip-btn {
+    min-height: 28px;
+    padding: 0 12px;
+    color: var(--text-2);
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: color var(--ease), background var(--ease), border-color var(--ease);
+}
+
+.vz-chip-btn:hover {
+    color: var(--fg);
+    background: var(--tint-3);
+}
+
+.vz-chip-btn[aria-checked="true"] {
+    color: var(--inv);
+    background: var(--btn);
+    border-color: var(--btn);
+}
+
+.vz-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.vz-meta strong {
+    margin-right: 10px;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 14px;
+}
+
+/* the long rule text is hidden to save height */
+.vz-meta p {
+    display: none;
+}
+
+.vz-quantum {
+    display: grid;
+    flex: none;
+    gap: 6px;
+    width: 120px;
+    color: var(--text-2);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.vz .dash-tab {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.vz-source {
+    display: grid;
+    gap: 6px;
+    max-width: none;
+    margin-top: 10px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.vz-select {
+    width: 100%;
+    height: 32px;
+    padding: 0 38px 0 12px;
+    color: var(--fg);
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+        linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    outline: none;
+    font-size: 12.5px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.vz-select:focus {
+    border-color: var(--fg);
+}
+
+.vz-select option {
+    color: var(--fg);
+    background: var(--surface);
+}
+
+.vz-errors {
+    margin-top: 10px;
+}
+
+
+/* STAGE (SVG): fills the full card width */
+
+.vz-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.vz-zone {
+    fill: var(--tint);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+.vz-zone.dashed {
+    stroke-dasharray: 5 5;
+}
+
+.vz-zone-label {
+    fill: var(--fg-soft);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vz-zone-count,
+.vz-hint,
+.vz-cpu-status {
+    fill: var(--text-3);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.vz-hint {
+    font-size: 11px;
+}
+
+.vz-cpu-status {
+    fill: var(--fg-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vz-arrow-head {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vz-link {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+    opacity: 0.7;
+}
+
+.vz-link.live {
+    animation: vzFlow 0.9s linear infinite;
+}
+
+@keyframes vzFlow {
+    to { stroke-dashoffset: -18; }
+}
+
+.vz-pin {
+    stroke: var(--text-3);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.7;
+}
+
+.vz-chip {
+    fill: var(--tint-2);
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+}
+
+.vz-core {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    transition: stroke 0.3s ease;
+}
+
+.vz-core.on {
+    stroke: var(--fg);
+    stroke-width: 1.6;
+    animation: vzGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes vzGlow {
+    50% { filter: drop-shadow(0 0 8px var(--text-3)); }
+}
+
+/* One ring each time the CPU switches to a new slice */
+
+.vz-pulse {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 2;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: vzPulse 0.7s ease-out 1 both;
+}
+
+@keyframes vzPulse {
+    from { opacity: 0.8; transform: scale(1); }
+    to   { opacity: 0;   transform: scale(1.2); }
+}
+
+.vz-token {
+    transition: transform var(--vz-move, 0.5s) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
+}
+
+.vz-token .vz-body {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+.vz-token-id {
+    fill: var(--gantt-ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.vz-token.new,
+.vz-token.done {
+    opacity: 0.5;
+}
+
+.vz-token.running .vz-body {
+    stroke: var(--fg);
+    stroke-width: 2;
+}
+
+.vz-mini-track {
+    fill: var(--track);
+}
+
+.vz-mini-fill {
+    fill: var(--fg);
+    transition: width 0.4s ease;
+}
+
+
+/* CONTROLS */
+
+.vz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.vz-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vz-controls .pill {
+    min-height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
+}
+
+.vz-play {
+    min-width: 92px;
+}
+
+.vz-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: var(--fg);
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    transition: background var(--ease), border-color var(--ease);
+}
+
+.vz-icon:hover:not(:disabled) {
+    background: var(--tint-3);
+    border-color: var(--text-3);
+}
+
+.vz-icon:disabled,
+.vz-buttons .pill:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.vz-speed {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+}
+
+.vz-speed button {
+    min-width: 36px;
+    height: 24px;
+    padding: 0 10px;
+    color: var(--text-2);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vz-speed button[aria-pressed="true"] {
+    color: var(--inv);
+    background: var(--btn);
+}
+
+.vz-clock {
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* TIMELINE: click the bar to jump, arrow keys step */
+
+.vz-timeline {
+    margin-top: 10px;
+}
+
+.vz-track {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: 34px;
+    cursor: pointer;
+}
+
+.vz-seg {
+    flex-basis: 0;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--gantt-ink);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+.vz-seg.future {
+    opacity: 0.38;
+}
+
+.vz-seg.idle {
+    color: var(--text-3);
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+}
+
+.vz-playhead {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--fg);
+    border-radius: 2px;
+    box-shadow: 0 0 0 3px var(--tint-3);
+    pointer-events: none;
+    transition: left var(--vz-tick, 0.7s) linear;
+}
+
+.vz-axis {
+    position: relative;
+    height: 18px;
+    margin-top: 6px;
+}
+
+.vz-tick {
+    position: absolute;
+    top: 0;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+/* the slider is redundant, so it is hidden to save height */
+.vz-range {
+    display: none;
+}
+
+
+/* DECISION, METRICS, LOG (top row) */
+
+.vz-explain {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.vz-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.vz-metric {
+    padding: 8px 10px;
+    background: var(--surface);
+}
+
+.vz-metric strong {
+    display: block;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.vz-metric span {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+.vz-log {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    flex: 1;
+    min-height: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.vz-log-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 10px;
+    padding: 5px 8px;
+    color: var(--text-2);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.vz-log-item:first-child {
+    color: var(--fg);
+    background: var(--tint-2);
+}
+
+.vz-log-item.finish {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+.vz-log-time {
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+
+/* PROCESS TABLE */
+
+.vz .proc-table td,
+.vz .proc-table th {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.vz .cell-input {
+    height: 30px;
+    font-size: 12.5px;
+}
+
+.vz-state {
+    display: inline-block;
+    padding: 3px 10px;
+    color: var(--text-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vz-state.running {
+    color: var(--inv);
+    background: var(--btn);
+    border-color: var(--btn);
+}
+
+.vz-state.ready {
+    color: var(--fg);
+}
+
+.vz-state.new {
+    color: var(--text-3);
+    border-style: dashed;
+}
+
+.vz-state.done {
+    background: var(--tint-3);
+}
+
+.vz-num {
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.vz-keys {
+    margin-top: 10px;
+}
+
+.vz-empty {
+    padding: 28px 12px;
+    text-align: center;
+}
+
+.vz-empty h3 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 18px;
+}
+
+.vz-empty p {
+    margin-top: 8px;
+    color: var(--text-2);
+    font-size: 14px;
+}
+
+.vz-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .vz {
+        grid-template-columns: 1fr;
+    }
+
+    .vz-main > section:first-child,
+    .vz-main > section:last-child,
+    .vz-side > section:first-child,
+    .vz-side > section:last-child,
+    .vz > section:last-child {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .vz-log {
+        max-height: 220px;
+    }
+}
+
+@media (max-width: 640px) {
+    .vz-meta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vz-quantum {
+        width: 100%;
+    }
+
+    .vz-controls {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vz-token,
+    .vz-playhead,
+    .vz-mini-fill,
+    .vz-seg {
+        transition: none;
+    }
+
+    .vz-link.live,
+    .vz-core.on,
+    .vz-pulse {
+        animation: none;
+    }
+}

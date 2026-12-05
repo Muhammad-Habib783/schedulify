@@ -1,0 +1,1810 @@
+/* =========================================================
+   DASHBOARD (user and admin)
+   Colours come only from themes.css variables, so both
+   dashboards follow the dark and light (Deep Steel) themes.
+   Compact sizing: less scrolling, still easy to tap on phones.
+========================================================= */
+
+/* Error colours (readable on both themes) */
+
+:root,
+[data-theme="dark"] {
+    --danger: #ffb4b4;
+    --danger-bg: rgba(255, 155, 155, 0.08);
+    --danger-line: rgba(255, 155, 155, 0.4);
+}
+
+[data-theme="light"] {
+    --danger: #a11d1d;
+    --danger-bg: rgba(161, 29, 29, 0.08);
+    --danger-line: rgba(161, 29, 29, 0.4);
+}
+
+
+.dash {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.dash .pill {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SIDEBAR (no scrolling: spacing shrinks with window height)
+========================================================= */
+
+.dash-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.8vh, 18px);
+    padding: clamp(12px, 2vh, 18px) 14px;
+    overflow: hidden;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.dash-sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    height: 60px;
+    margin: calc(-1 * clamp(12px, 2vh, 18px)) -14px -10px;
+    padding: 0 clamp(14px, 2vw, 24px);
+}
+
+.dash-sidebar-top .dash-close {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.dash-close {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: var(--fg);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    transition: background var(--ease);
+}
+
+.dash-close:hover {
+    background: var(--tint-3);
+}
+
+.dash-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(7px, 1.2vh, 10px);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.dash-avatar {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: var(--inv);
+    background: var(--metal);
+    border-radius: 50%;
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dash-profile strong {
+    display: block;
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dash-profile small {
+    display: block;
+    margin-top: 1px;
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+.dash-badge {
+    margin-left: auto;
+    padding: 2px 9px;
+    color: var(--inv);
+    background: var(--btn);
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.dash-section-label {
+    margin-bottom: clamp(3px, 0.7vh, 6px);
+    padding: 0 10px;
+    color: var(--text-3);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.dash-section-label.flush {
+    padding: 0;
+}
+
+.dash-nav {
+    display: grid;
+    gap: clamp(1px, 0.4vh, 3px);
+}
+
+.dash-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(5px, 1vh, 9px) 12px;
+    color: var(--text-3);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color var(--ease), background var(--ease),
+        border-color var(--ease);
+}
+
+.dash-link:hover {
+    color: var(--fg);
+    background: var(--tint-2);
+}
+
+.dash-link.active {
+    color: var(--fg);
+    background: var(--card);
+    border-color: var(--line-strong);
+    box-shadow: 0 6px 16px var(--line);
+}
+
+/* Log Out is a button: match the sidebar links */
+
+button.dash-link {
+    width: 100%;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+}
+
+button.dash-link:hover {
+    background: var(--tint-2);
+}
+
+.dash-sidebar-foot {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.dash-logout {
+    border-color: var(--line);
+}
+
+.dash-overlay {
+    display: none;
+}
+
+.dash-profile-text {
+    min-width: 0;
+}
+
+.dash-profile-text strong,
+.dash-profile-text small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.dash-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.dash-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 0 clamp(14px, 2vw, 24px);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.dash-header-text p {
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+.dash-header-text h2 {
+    margin-top: 1px;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.dash-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.dash-header .theme-toggle {
+    width: 36px;
+    height: 36px;
+}
+
+.dash-menu {
+    display: none;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    color: var(--fg);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   CONTENT AND CARDS
+========================================================= */
+
+.dash-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding: clamp(14px, 2vw, 24px);
+}
+
+.dash-page {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+.dash-card {
+    position: relative;
+    min-width: 0;
+    padding: 18px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+}
+
+.dash-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 18% 0%, var(--glow), transparent 70%);
+}
+
+.dash-card > * {
+    position: relative;
+}
+
+.dash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.dash-card-head h3 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dash-card-head p {
+    margin-top: 3px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+.dash-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dash-actions.center {
+    justify-content: center;
+}
+
+.dash-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dash-grid-2 {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 14px;
+}
+
+.dash-grid-2.even {
+    grid-template-columns: 1fr 1fr;
+}
+
+.dash-card .table-scroll {
+    margin-top: 0;
+}
+
+.strong {
+    color: var(--fg);
+}
+
+/* Tables inside the dashboard: one line per row */
+
+.dash .data-table {
+    min-width: 560px;
+}
+
+.dash .data-table th {
+    padding: 8px 12px;
+}
+
+.dash .data-table td {
+    padding: 9px 12px;
+    white-space: nowrap;
+    font-size: 12.5px;
+}
+
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.dash-stat {
+    padding: 14px 16px;
+}
+
+.dash-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 12px;
+}
+
+.dash-stat-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--tint);
+}
+
+.dash-stat strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.dash-stat small {
+    margin-left: 5px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.dash-empty {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.dash-empty h3 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 18px;
+}
+
+.dash-empty p {
+    max-width: 400px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dash-empty.inline {
+    padding: 16px 10px;
+}
+
+
+/* =========================================================
+   NEW SIMULATION
+========================================================= */
+
+.new-sim {
+    display: grid;
+    gap: 14px;
+}
+
+.dash-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.dash-tabs.three-up {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    margin-bottom: 12px;
+}
+
+.dash-tab {
+    padding: 9px 8px;
+    color: var(--text-2);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color var(--ease), background var(--ease);
+}
+
+.dash-tab:hover {
+    color: var(--fg);
+    background: var(--tint-2);
+}
+
+.dash-tab[aria-selected="true"] {
+    color: var(--inv);
+    background: var(--btn);
+}
+
+.dash-tab:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: -3px;
+}
+
+.new-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.proc-table {
+    width: 100%;
+    min-width: 440px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.proc-table th {
+    padding: 0 6px 8px;
+    color: var(--text-3);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.proc-table td {
+    padding: 3px 6px;
+}
+
+.proc-index {
+    width: 30px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.cell-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    color: var(--fg);
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    outline: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    transition: border-color var(--ease), background var(--ease),
+        box-shadow var(--ease);
+}
+
+.cell-input.num {
+    text-align: center;
+}
+
+.cell-input.plain {
+    font-family: inherit;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.cell-input.has-error {
+    border-color: var(--danger);
+}
+
+.cell-input:focus {
+    border-color: var(--fg);
+    background: var(--tint-2);
+    box-shadow: 0 0 0 3px var(--tint-3);
+}
+
+.icon-button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--text-3);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    transition: color var(--ease), background var(--ease);
+}
+
+.icon-button:hover:not(:disabled) {
+    color: var(--fg);
+    background: var(--tint-3);
+}
+
+.icon-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.add-row {
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-2);
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: color var(--ease), border-color var(--ease),
+        background var(--ease);
+}
+
+.add-row:hover {
+    color: var(--fg);
+    border-color: var(--text-3);
+    background: var(--tint);
+}
+
+.side-card {
+    display: grid;
+    gap: 12px;
+}
+
+.side-card .dash-card-head {
+    margin-bottom: 0;
+}
+
+.side-rule {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.side-hint {
+    color: var(--text-3);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.need-list {
+    display: grid;
+    gap: 6px;
+    margin-top: -4px;
+    list-style: none;
+}
+
+.need-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg-soft);
+    font-size: 13px;
+}
+
+.need-list li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: var(--fg);
+    border-radius: 50%;
+}
+
+.quantum-field,
+.compare-controls label {
+    display: grid;
+    gap: 6px;
+}
+
+.quantum-field span,
+.compare-controls label span {
+    color: var(--fg-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.run-button {
+    width: 100%;
+    min-height: 40px !important;
+    margin-top: 2px;
+}
+
+.dash-errors {
+    padding: 11px 13px;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-line);
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.dash-errors ul {
+    margin-top: 4px;
+    padding-left: 18px;
+}
+
+
+/* =========================================================
+   GANTT (base look is in globals.css)
+========================================================= */
+
+.dash-gantt {
+    margin: 4px 0 0;
+}
+
+.gantt.is-animated .gantt-seg {
+    transform-origin: left center;
+    animation: ganttIn 0.45s ease both;
+}
+
+@keyframes ganttIn {
+    from {
+        opacity: 0;
+        transform: scaleX(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+.order-line {
+    margin-top: 8px;
+}
+
+.gantt-stack {
+    display: grid;
+    gap: 16px;
+}
+
+.gantt-label {
+    margin-bottom: 8px;
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   COMPARISON
+========================================================= */
+
+.compare-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 14px;
+}
+
+.dash-select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+}
+
+.dash-select:focus {
+    border-color: var(--fg);
+}
+
+.perf h4 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.perf > p {
+    margin-top: 3px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+.usage-row:first-of-type {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   TABLE ACTIONS
+========================================================= */
+
+.row-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.row-actions a {
+    color: var(--fg);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color var(--ease);
+}
+
+.row-actions a:hover {
+    border-color: var(--fg);
+}
+
+
+/* =========================================================
+   ALGORITHM TILES
+========================================================= */
+
+.algo-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.algo-tile {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--tint);
+    transition: background var(--ease), border-color var(--ease),
+        transform var(--ease);
+}
+
+.algo-tile:hover {
+    background: var(--tint-3);
+    border-color: var(--text-3);
+    transform: translateY(-2px);
+}
+
+.algo-tile strong {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.algo-tile span {
+    color: var(--text-3);
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   FORMS, PROCESS SETS, ALGORITHMS PAGE, PROFILE
+========================================================= */
+
+.form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.form-field > span {
+    color: var(--fg-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.form-stack {
+    display: grid;
+    gap: 12px;
+}
+
+.form-gap {
+    margin-top: 14px;
+}
+
+.form-error {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.form-ok {
+    color: var(--text-2);
+    font-size: 12.5px;
+}
+
+.editor-table {
+    margin-top: 14px;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* Saved sets */
+
+.sets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.set-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.set-card h4 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.set-meta {
+    margin-top: 3px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+.set-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.set-chips span {
+    padding: 3px 9px;
+    color: var(--fg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.set-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.set-actions .pill {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+
+/* Algorithms page */
+
+.algo-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.algo-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.algo-detail .pill,
+.algo-detail .status {
+    align-self: flex-start;
+}
+
+.algo-detail > .pill {
+    margin-top: auto;
+}
+
+.algo-detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.algo-detail-head h4 {
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.algo-short {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11.5px;
+}
+
+.tag {
+    flex: none;
+    padding: 3px 10px;
+    color: var(--fg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.algo-rule {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail-list {
+    display: grid;
+    gap: 8px;
+}
+
+.detail-list > div {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.detail-list dt {
+    color: var(--text-3);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.detail-list dd {
+    color: var(--fg-soft);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.formula {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--tint);
+}
+
+.formula strong {
+    color: var(--fg);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.formula span {
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+}
+
+.formula span.plain-text {
+    font-family: inherit;
+    font-size: 12.5px;
+}
+
+.formula-note {
+    margin-top: 12px;
+}
+
+
+/* Profile */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.data-rows {
+    display: grid;
+    gap: 10px;
+}
+
+.data-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--tint);
+}
+
+.data-row strong {
+    display: block;
+    color: var(--fg);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.data-row span a {
+    color: var(--text-2);
+    font-size: 12px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.data-row span a:hover {
+    color: var(--fg);
+}
+
+.pill:disabled,
+.data-row .pill:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ADMIN PAGES
+========================================================= */
+
+.bar-list .bar-row:first-child {
+    margin-top: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status.active {
+    color: var(--inv);
+    background: var(--btn);
+    border-color: var(--btn);
+}
+
+.status.blocked {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: var(--danger-line);
+}
+
+.table-empty {
+    padding: 22px 12px !important;
+    text-align: center;
+    color: var(--text-3) !important;
+    font-family: inherit !important;
+}
+
+.link-button {
+    padding: 0 0 1px;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color var(--ease), color var(--ease);
+}
+
+.link-button:hover {
+    border-color: var(--fg);
+}
+
+.link-button.danger {
+    color: var(--danger);
+}
+
+.link-button.danger:hover {
+    border-color: var(--danger);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    color: var(--text-3);
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+}
+
+.search-box:focus-within {
+    color: var(--fg);
+    border-color: var(--fg);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 12px;
+}
+
+.filter-row .search-box {
+    margin-bottom: 12px;
+}
+
+.filter-row .dash-select {
+    height: 36px;
+}
+
+
+/* Toggle switch */
+
+.switch {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+}
+
+.switch input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    background: var(--track);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: background var(--ease);
+}
+
+.switch span::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: var(--text-3);
+    border-radius: 50%;
+    transition: transform var(--ease), background var(--ease);
+}
+
+.switch input:checked + span {
+    background: var(--btn);
+    border-color: var(--btn);
+}
+
+.switch input:checked + span::after {
+    background: var(--inv);
+    transform: translateX(18px);
+}
+
+.switch input:focus-visible + span {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--tint);
+}
+
+.setting-row strong {
+    display: block;
+    color: var(--fg);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.setting-row span {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+
+/* Algorithm management stats */
+
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mini-stats div {
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.mini-stats strong {
+    display: block;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.mini-stats span {
+    display: block;
+    margin-top: 1px;
+    color: var(--text-3);
+    font-size: 11px;
+}
+
+
+/* Activity list on the overview */
+
+.log-list {
+    display: grid;
+    list-style: none;
+}
+
+.log-list li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+
+.log-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.log-list strong {
+    display: block;
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.log-list span {
+    display: block;
+    margin-top: 1px;
+    color: var(--text-3);
+    font-size: 12px;
+}
+
+.log-list time {
+    flex: none;
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+
+/* Support tickets */
+
+.ticket-list {
+    display: grid;
+    gap: 10px;
+}
+
+.ticket {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.ticket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ticket h4 {
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ticket p {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ticket-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ticket-foot small {
+    color: var(--text-3);
+    font-size: 11.5px;
+}
+
+
+/* =========================================================
+   RESPONSIVE (web first, then tablet and phone)
+========================================================= */
+
+@media (max-width: 1180px) {
+    .dash-grid-4,
+    .algo-tiles,
+    .sets-grid,
+    .formula-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .dash-grid-2,
+    .dash-grid-2.even,
+    .new-grid,
+    .algo-detail-grid,
+    .profile-grid,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Very short windows: drop the profile card to make room */
+
+@media (max-height: 660px) {
+    .dash-profile {
+        display: none;
+    }
+}
+
+/* Desktop: hide the whole sidebar, the header button brings it back */
+
+@media (min-width: 901px) {
+    .dash.collapsed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dash.collapsed .dash-sidebar {
+        display: none;
+    }
+
+    .dash.collapsed .dash-menu {
+        display: grid;
+    }
+}
+
+/* Phone and tablet: the sidebar becomes a slide-in drawer */
+
+@media (max-width: 900px) {
+    .dash {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dash-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 60;
+        width: 272px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .dash-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dash-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.6);
+        border: 0;
+    }
+
+    .dash-menu {
+        display: grid;
+    }
+}
+
+@media (max-width: 700px) {
+    .sets-grid,
+    .formula-grid,
+    .filter-row,
+    .form-row-2,
+    .guide-grid,
+    .mini-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-list > div {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    /* comfortable tap sizes on phones */
+
+    .dash .pill,
+    .cell-input,
+    .dash-select,
+    .search-box {
+        min-height: 40px;
+    }
+
+    .cell-input,
+    .dash-select {
+        height: 40px;
+    }
+
+    .icon-button {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 560px) {
+    .dash-grid-4,
+    .algo-tiles,
+    .compare-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dash-card {
+        padding: 14px;
+    }
+
+    .dash-header {
+        gap: 8px;
+    }
+
+    .dash-header-text h2 {
+        font-size: 16px;
+    }
+
+    .dash-header-text {
+    min-width: 0;
+}
+
+.dash-header-text p,
+.dash-header-text h2 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 520px) {
+    .dash-welcome {
+        display: none;
+    }
+}
+
+    .dash-header-actions .pill {
+        padding: 0 12px;
+    }
+}
+.algo-group {
+    margin-top: 14px;
+}
+
+.algo-group .dash-section-label {
+    margin-bottom: 8px;
+}
+/* =========================================================
+   ROW ACTION MENU (the "⋯" button on Users)
+   Fixed position, so the table's sideways scroll never clips it.
+========================================================= */
+
+.action-menu {
+    position: fixed;
+    z-index: 90;
+    min-width: 170px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.action-menu button {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: background var(--ease);
+}
+
+.action-menu button:hover {
+    background: var(--tint-2);
+}
+
+.action-menu button.danger {
+    color: var(--danger);
+}
+
+.users-table td:last-child {
+    width: 48px;
+}
+
+/* =========================================================
+   ALGORITHM VISUALIZER
+========================================================= */
+
+.viz-layout {
+    display: grid;
+    gap: 14px;
+}
+
+.viz-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    min-height: 200px;
+    margin-bottom: 16px;
+}
+
+.viz-box, .viz-cpu-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--tint);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+}
+
+.viz-cpu-box {
+    background: var(--surface-2);
+}
+
+.viz-box h4, .viz-cpu-box h4 {
+    color: var(--text-3);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.viz-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.viz-process {
+    display: grid;
+    place-items: center;
+    padding: 8px 12px;
+    min-width: 46px;
+    border-radius: 8px;
+    color: var(--gantt-ink);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.viz-process small {
+    font-size: 9px;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.viz-process.large {
+    padding: 18px 24px;
+    font-size: 18px;
+    min-width: 80px;
+    animation: ganttIn 0.3s ease;
+}
+
+.viz-process.done {
+    background: var(--line) !important;
+    color: var(--text-3);
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+.viz-cpu {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 80px;
+    border: 2px dashed var(--line-strong);
+    border-radius: 12px;
+}
+
+.viz-cpu.active {
+    border-style: solid;
+    border-color: var(--fg);
+}
+
+.viz-clock {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg);
+    font-weight: 600;
+}
+
+.viz-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+}
+
+.viz-speed {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.viz-speed input[type="range"] {
+    accent-color: var(--fg);
+    width: 100px;
+}
+
+@media (max-width: 700px) {
+    .viz-stage {
+        grid-template-columns: 1fr;
+    }
+}

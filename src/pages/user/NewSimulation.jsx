@@ -47,12 +47,76 @@ const blankRow = (number) => ({
 });
 
 
+/* Arrow keys move between boxes like a spreadsheet.
+   Boxes are found by their position in the table, so this
+   works for any column that is shown. */
+
+function moveFocus(event) {
+    const input = event.currentTarget;
+    const cell = input.closest("td");
+    const row = cell.parentElement;
+    const table = row.closest("table");
+
+    const column = Array.from(row.children).indexOf(cell);
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+    const rowIndex = rows.indexOf(row);
+
+    const inputsOf = (tr) =>
+        Array.from(tr.querySelectorAll("input.cell-input"));
+
+    const key = event.key;
+    let target = null;
+
+    if (key === "ArrowDown" || key === "Enter") {
+        const next = rows[rowIndex + 1];
+
+        if (next) target = next.children[column]?.querySelector("input");
+    } else if (key === "ArrowUp") {
+        const prev = rows[rowIndex - 1];
+
+        if (prev) target = prev.children[column]?.querySelector("input");
+    } else if (key === "ArrowRight") {
+        const atEnd =
+            input.selectionStart === input.value.length &&
+            input.selectionEnd === input.value.length;
+
+        if (!atEnd) return;
+
+        const list = inputsOf(row);
+        const position = list.indexOf(input);
+
+        target = list[position + 1] || null;
+    } else if (key === "ArrowLeft") {
+        const atStart =
+            input.selectionStart === 0 && input.selectionEnd === 0;
+
+        if (!atStart) return;
+
+        const list = inputsOf(row);
+        const position = list.indexOf(input);
+
+        target = list[position - 1] || null;
+    } else {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (target) {
+        target.focus();
+        target.select();
+    }
+}
+
+
 function Cell({ value, onChange, label, text }) {
     return (
         <input
             className={text ? "cell-input" : "cell-input num"}
             value={value}
             onChange={(event) => onChange(event.target.value)}
+            onKeyDown={moveFocus}
+            onFocus={(event) => event.target.select()}
             aria-label={label}
             inputMode={text ? "text" : "numeric"}
             autoComplete="off"
